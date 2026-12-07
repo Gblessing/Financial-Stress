@@ -83,7 +83,7 @@ import numpy as np
 # Mount Google Drive to the default mountpoint
 drive.mount('/content/drive')
 ```
-
+### *** loading and inspection the data train and test
 ```loading and inspection the data train and test
 tr = pd.read_csv('/content/drive/MyDrive/Project DSA/Train.csv')
 te = pd.read_csv('/content/drive/MyDrive/Project DSA/Test.csv')
