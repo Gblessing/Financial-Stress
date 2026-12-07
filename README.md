@@ -1,8 +1,12 @@
 # Financial-Stress
 PREDICTING LIQUIDITY STRESS USING MOBILE MONEY TRANSACTION DATA
+
 # Abstract
 This project investigates whether mobile money transaction behaviour can be used to identify customers who are likely to experience liquidity stress within the next 30 days. The task uses six months of mobile money transaction history and frames the problem as a supervised binary classification task. The supplied Python implementation loads separate training and test datasets, creates customer grouping identifiers, engineers transaction and account-balance features, and builds a preprocessing and Logistic Regression pipeline. Numerical variables are transformed using a signed logarithmic transformation and standardised, while categorical variables are one-hot encoded. Model validation uses five-fold GroupKFold cross-validation and out-of-fold predicted probabilities, with ROC-AUC calculated as a validation metric. The implementation also selects a classification threshold by maximising F1-score and produces a test prediction file containing a class prediction and probability. The project description specifies a challenge score based on Log Loss (60%) and ROC-AUC (40%). The supplied code does not include printed metric outputs or the underlying data files, so this report describes the implemented methodology without inventing performance results.
-
+# link to the colab
+```
+https://colab.research.google.com/drive/10GLDp36qD6YwzJd9FWOVDZ0cWEpYuv83?usp=sharing
+```
 # Introduction
 Mobile money plays an important role in everyday financial activity across Africa. Individuals and small businesses use it to receive income, transfer funds, pay bills, deposit and withdraw money, and manage routine expenses. Changes in these transaction patterns may provide useful signals about a customer's financial condition.
 
