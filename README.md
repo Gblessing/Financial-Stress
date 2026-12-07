@@ -34,3 +34,61 @@ The aim is to develop a classification model that predicts the likelihood of cus
 |---|---|
 | `Train.csv` | Labelled customer records, including the target `liquidity_stress_next_30d` |
 | `Test.csv` | Unlabelled customer records to score |
+
+**Column groups**
+ 
+- **Profile:** `age`, `gender`, `region`, `smartphone`, `segment`, `earning_pattern`
+- **Activity and revenue:** `arpu`, `x_90_d_activity_rate`
+- **Monthly transaction totals (months 1 to 6):** `m{i}_{type}_total_value` for `paybill`, `merchantpay`, `mm_send`, `received`, `deposit`, `withdraw`, `transfer_from_bank`
+- **Monthly balances (months 1 to 6):** `m{i}_daily_avg_bal`
+- **Identifier:** `ID` (dropped before training, kept for the submission file)
+ 
+---
+ 
+## Installation
+ 
+```bash
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+pip install -r requirements.txt
+```
+ 
+**`requirements.txt`**
+ 
+```
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+```
+ 
+Running in Colab also needs `google.colab` (pre-installed there).
+ 
+---
+ 
+## Usage
+ 
+### Google Colab
+ 
+1. Upload `Train.csv` and `Test.csv` to Google Drive under `MyDrive/Project DSA/`.
+2. Open the notebook in Colab and run all cells. Drive will be mounted automatically.
+3. `predictions.csv` is written to the Colab working directory.
+ 
+ ```import from drive to colab
+from google.colab import drive
+import pandas as pd
+import numpy as np
+
+# Mount Google Drive to the default mountpoint
+drive.mount('/content/drive')
+```
+
+```loading and inspection the data train and test
+tr = pd.read_csv('/content/drive/MyDrive/Project DSA/Train.csv')
+te = pd.read_csv('/content/drive/MyDrive/Project DSA/Test.csv')
+print(tr.shape)
+print(te.shape)
+print(tr["liquidity_stress_next_30d"].value_counts(normalize=True))
+print(tr.isna().sum())
+```
